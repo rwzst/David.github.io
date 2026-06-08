@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Rwzst | Web Designer & Minecraft Account Seller</title>
+  <!-- Google Fonts + Font Awesome Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #fafcff;
+      color: #1a2c3e;
+      line-height: 1.5;
+      scroll-behavior: smooth;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    /* subtle background texture */
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle at 10% 20%, rgba(45, 143, 139, 0.02) 0%, rgba(15, 46, 61, 0.01) 90%);
+      pointer-events: none;
+      z-index: -2;
+    }
+
+    /* header */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.5rem 0;
+      flex-wrap: wrap;
+      gap: 1rem;
+      border-bottom: 1px solid rgba(45, 143, 139, 0.15);
+    }
+
+    .logo {
+      font-size: 1.8rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #1c6e6a, #2d8f8b);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      letter-spacing: -0.3px;
+    }
+
+    .logo span {
+      font-weight: 500;
+      color: #2c3e4e;
+      background: none;
+      -webkit-background-clip: unset;
+      background-clip: unset;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-weight: 500;
+      color: #2c4c5c;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: #2d8f8b;
+    }
+
+    /* buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: white;
+      padding: 0.7rem 1.6rem;
+      border-radius: 48px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      text-decoration: none;
+      transition: all 0.25s ease;
+      border: 1px solid #e2e8f0;
+      color: #1e2f3c;
+    }
+
+    .btn-primary {
+      background: #1f6e6a;
+      border: none;
+      color: white;
+      box-shadow: 0 4px 10px rgba(31, 110, 106, 0.2);
+    }
+
+    .btn-primary:hover {
+      background: #155b58;
+      transform: translateY(-2px);
+      box-shadow: 0 12px 18px -8px rgba(31, 110, 106, 0.3);
+    }
+
+    .btn-outline {
+      border: 1px solid #cbdde6;
+      background: transparent;
+    }
+
+    .btn-outline:hover {
+      border-color: #2d8f8b;
+      background: rgba(45, 143, 139, 0.05);
+      transform: translateY(-2px);
+    }
+
+    .discord-btn {
+      background: #5865f2;
+      border: none;
+      color: white;
+    }
+    .discord-btn:hover {
+      background: #4752c4;
+      transform: translateY(-2px);
+    }
+
+    /* hero */
+    .hero {
+      padding: 4rem 0 3rem 0;
+      text-align: center;
+    }
+
+    .hero h1 {
+      font-size: 3.3rem;
+      font-weight: 700;
+      background: linear-gradient(145deg, #1a4a44, #2b6b66);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      letter-spacing: -0.02em;
+    }
+
+    .hero-tag {
+      font-size: 1.2rem;
+      color: #4b6b7a;
+      max-width: 680px;
+      margin: 1rem auto 0;
+    }
+
+    .badge-group {
+      display: flex;
+      justify-content: center;
+      gap: 0.8rem;
+      flex-wrap: wrap;
+      margin: 2rem 0 1rem;
+    }
+
+    .badge {
+      background: #eff3f6;
+      padding: 0.3rem 1rem;
+      border-radius: 60px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: #2c6e68;
+    }
+
+    /* section */
+    .section {
+      padding: 4rem 0;
+    }
+
+    .section-title {
+      font-size: 2rem;
+      font-weight: 600;
+      margin-bottom: 2rem;
+      position: relative;
+      display: inline-block;
+    }
+    .section-title:after {
+      content: '';
+      position: absolute;
+      bottom: -8px;
+      left: 0;
+      width: 60%;
+      height: 3px;
+      background: #2d8f8b;
+      border-radius: 4px;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+      margin-top: 1.5rem;
+    }
+
+    .card {
+      background: white;
+      border-radius: 28px;
+      padding: 1.8rem;
+      box-shadow: 0 12px 28px -8px rgba(0, 32, 32, 0.08);
+      transition: all 0.3s cubic-bezier(0.2, 0, 0, 1);
+      border: 1px solid rgba(45, 143, 139, 0.12);
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 24px 36px -12px rgba(31, 110, 106, 0.18);
+      border-color: rgba(45, 143, 139, 0.3);
+    }
+
+    .card-icon {
+      font-size: 2.5rem;
+      color: #2d8f8b;
+      margin-bottom: 1.2rem;
+    }
+    .card h3 {
+      font-size: 1.6rem;
+      font-weight: 600;
+      margin-bottom: 0.75rem;
+    }
+    .card p {
+      color: #3a5b6b;
+      margin-bottom: 1.5rem;
+      font-size: 0.95rem;
+    }
+    .card-footer {
+      margin-top: auto;
+    }
+    .btn-sm {
+      padding: 0.5rem 1.2rem;
+      font-size: 0.85rem;
+    }
+
+    /* CTA row */
+    .cta-wrapper {
+      background: linear-gradient(105deg, #f1f9f8 0%, #ffffff 100%);
+      border-radius: 2rem;
+      padding: 2.5rem;
+      text-align: center;
+      margin: 2rem 0 1rem;
+      border: 1px solid #d9ece9;
+    }
+    .cta-wrapper h3 {
+      font-size: 1.8rem;
+      font-weight: 600;
+      color: #1f4e49;
+    }
+    .cta-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 1.2rem;
+      flex-wrap: wrap;
+      margin-top: 1.6rem;
+    }
+
+    /* footer */
+    footer {
+      border-top: 1px solid #e2edf0;
+      padding: 2rem 0;
+      text-align: center;
+      color: #5b7e8c;
+      font-size: 0.85rem;
+    }
+
+    /* responsive */
+    @media (max-width: 780px) {
+      .container {
+        padding: 0 1.5rem;
+      }
+      .hero h1 {
+        font-size: 2.2rem;
+      }
+      .navbar {
+        flex-direction: column;
+        align-items: center;
+      }
+      .section-title {
+        font-size: 1.7rem;
+      }
+    }
+    @media (max-width: 480px) {
+      .hero h1 {
+        font-size: 1.9rem;
+      }
+      .card {
+        padding: 1.5rem;
+      }
+      .cta-wrapper {
+        padding: 1.8rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <!-- header navigation -->
+  <div class="navbar">
+    <div class="logo">Rwzst<span>.</span></div>
+    <div class="nav-links">
+      <a href="#home">Home</a>
+      <a href="#services">Services</a>
+      <a href="#course">Course</a>
+      <a href="#discord-zone">Discord</a>
+    </div>
+  </div>
+
+  <!-- hero section (no daytrader, focus on web design + minecraft accounts) -->
+  <section id="home">
+    <div class="hero">
+      <h1>Rwzst · Web Designer & Minecraft Account Seller</h1>
+      <div class="badge-group">
+        <span class="badge"><i class="fas fa-paintbrush"></i> Web Design</span>
+        <span class="badge"><i class="fas fa-cubes"></i> Minecraft Accounts</span>
+        <span class="badge"><i class="fas fa-code"></i> Website Courses</span>
+      </div>
+      <p class="hero-tag">I am Rwzst. I design modern, responsive websites, sell premium Minecraft accounts, and teach people how to build beautiful websites from scratch. All my services are backed by real support through Discord.</p>
+      <div style="margin-top: 2rem;">
+        <a href="#discord-zone" class="btn btn-primary"><i class="fab fa-discord"></i> Join the Community</a>
+        <a href="#services" class="btn btn-outline" style="margin-left: 0.8rem;"><i class="fas fa-arrow-down"></i> See what I offer</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- main services: web design, minecraft accounts, course (no daytrader) -->
+  <section id="services">
+    <div class="section">
+      <span class="section-title">What I offer</span>
+      <div class="cards-grid">
+        <!-- Web Design card (replaces Web Creator) -->
+        <div class="card">
+          <div class="card-icon"><i class="fas fa-paintbrush-pencil"></i></div>
+          <h3>Web Design</h3>
+          <p>I create beautiful, user friendly websites that work perfectly on all devices. Whether you need a portfolio, a business site, or an online presence, I design it with care and clean code.</p>
+          <div class="card-footer">
+            <a href="#" class="btn btn-outline btn-sm discord-action-link" data-discord-msg="webdesign"> <i class="fab fa-discord"></i> Discuss your project</a>
+          </div>
+        </div>
+
+        <!-- Minecraft Accounts CARD (exact ticket phrase) -->
+        <div class="card">
+          <div class="card-icon"><i class="fas fa-gamepad"></i></div>
+          <h3>Minecraft Accounts</h3>
+          <p>I offer high quality Java and Bedrock accounts. They come with full access and instant delivery. Safe, fast, and trusted. Get your account today.</p>
+          <div class="card-footer">
+            <a href="#" class="btn btn-primary btn-sm discord-action-link" data-discord-msg="minecraft" style="background:#1f6e6a;">
+              <i class="fab fa-discord"></i> CREATE TICKET TO BUY ACCOUNT
+            </a>
+          </div>
+        </div>
+
+        <!-- Course: how to create websites (still relevant) -->
+        <div class="card">
+          <div class="card-icon"><i class="fas fa-graduation-cap"></i></div>
+          <h3>Website Creation Course</h3>
+          <p><strong>I sell a complete course that teaches you how to create stunning websites.</strong> You will learn HTML, CSS, JavaScript, responsive design, and modern frameworks. Perfect for beginners and intermediates who want to earn with their skills.</p>
+          <div class="card-footer">
+            <a href="#" class="btn btn-primary btn-sm discord-action-link" data-discord-msg="course" style="background:#2d8f8b;"> <i class="fab fa-discord"></i> Enroll / Buy Course</a>
+            <span style="display: block; font-size: 0.75rem; margin-top: 0.5rem; color:#4d7a6b;"><i class="fas fa-tag"></i> One time payment · lifetime access</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- additional course details (no daytrader references) -->
+  <section id="course">
+    <div style="background: #f5faf9; border-radius: 2rem; padding: 2.5rem; margin: 1rem 0 2rem;">
+      <div style="display: flex; flex-wrap: wrap; gap: 2rem; align-items: center; justify-content: space-between;">
+        <div style="flex:1.5">
+          <h2 style="font-size: 1.8rem; font-weight: 600; color: #1f5e59;"><i class="fas fa-chalkboard-user"></i> Website Creation Course – For Sale</h2>
+          <p style="margin: 1rem 0; color: #2d5a5a;">This is a complete blueprint to build stunning, modern websites. You get over eight hours of content, practical projects, and website templates included. After this course you will be able to design and sell websites yourself as a freelancer.</p>
+          <ul style="list-style: none; margin: 1rem 0; display: flex; flex-direction: column; gap: 0.5rem;">
+            <li><i class="fas fa-check-circle" style="color:#2d8f8b;"></i> HTML, CSS and JavaScript deep dive</li>
+            <li><i class="fas fa-check-circle" style="color:#2d8f8b;"></i> Responsive and modern UI techniques</li>
+            <li><i class="fas fa-check-circle" style="color:#2d8f8b;"></i> Deploy and monetize your skills</li>
+            <li><i class="fas fa-check-circle" style="color:#2d8f8b;"></i> Bonus: Freelance guide and assets</li>
+          </ul>
+          <a href="#" class="btn btn-primary discord-action-link" data-discord-msg="course-detail" style="background:#1f6e6a;"><i class="fab fa-discord"></i> Get the course – DM on Discord</a>
+        </div>
+        <div style="flex:1; text-align: center; background: white; border-radius: 2rem; padding: 1.5rem; box-shadow: 0 8px 18px rgba(0,0,0,0.05);">
+          <i class="fas fa-laptop-code" style="font-size: 3rem; color:#2d8f8b;"></i>
+          <p style="font-weight: 700; margin-top: 0.5rem;">Price: $149 USD</p>
+          <p style="font-size: 0.85rem;">Instant access plus Discord community support</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Discord Central + explicit ticket phrase repeated -->
+  <section id="discord-zone">
+    <div class="cta-wrapper">
+      <h3><i class="fab fa-discord"></i> Rwzst's Official Discord Hub</h3>
+      <p style="margin: 0.8rem 0; font-size: 1.05rem;">Join my server to buy Minecraft accounts, enroll in my web design course, or ask about custom website projects. I am active there every day.</p>
+      <div class="cta-buttons">
+        <a href="#" class="btn discord-btn discord-main-link" id="mainDiscordBtn" style="background:#5865F2; padding:0.9rem 2rem;"><i class="fab fa-discord"></i> ➤ JOIN DISCORD SERVER</a>
+        <a href="#" class="btn btn-primary discord-action-link" data-discord-msg="ticket" style="background:#1e4f4b;"><i class="fas fa-ticket-alt"></i> CREATE TICKET TO BUY ACCOUNT</a>
+      </div>
+      <p style="margin-top: 1.2rem; font-size: 0.85rem; background: rgba(88,101,242,0.1); display: inline-block; padding: 0.3rem 1rem; border-radius: 60px;">📌 After joining, open a ticket to purchase any Minecraft account. For the course, just DM @Rwzst.</p>
+    </div>
+  </section>
+
+  <!-- footer (updated) -->
+  <footer>
+    <p>© 2025 Rwzst · Web Designer, Minecraft Account Seller, and Website Course Creator</p>
+    <p style="margin-top: 0.3rem; font-size: 0.75rem;"><i class="fab fa-discord"></i> For any inquiries, join my Discord server and create a ticket. Custom web design and courses are always available.</p>
+  </footer>
+</div>
+
+<script>
+  // ========== REAL DISCORD INVITE LINK (provided by you) ==========
+  const DISCORD_INVITE_URL = "https://discord.gg/bkxQRBKdWZ";
+
+  // Select all elements that should redirect to Discord
+  const discordLinks = document.querySelectorAll('.discord-action-link, .discord-main-link, #mainDiscordBtn');
+  
+  function handleDiscordClick(event) {
+    event.preventDefault();
+    window.open(DISCORD_INVITE_URL, '_blank', 'noopener,noreferrer');
+  }
+
+  discordLinks.forEach(link => {
+    link.removeEventListener('click', handleDiscordClick);
+    link.addEventListener('click', handleDiscordClick);
+  });
+
+  // Smooth scroll for navigation links (internal anchors that are not discord buttons)
+  document.querySelectorAll('.nav-links a, .btn[href^="#"]:not(.discord-action-link):not(.discord-main-link)').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+      const targetId = this.getAttribute('href');
+      if (targetId && targetId !== "#" && targetId.startsWith('#')) {
+        e.preventDefault();
+        const element = document.querySelector(targetId);
+        if (element) {
+          element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }
+    });
+  });
+
+  console.log("✅ Rwzst website ready — all Discord buttons point to your server. DayTrader removed, Web Designer added.");
+</script>
+</body>
+</html>
